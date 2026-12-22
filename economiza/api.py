@@ -17,7 +17,7 @@ from .municipios import normalizar
 
 BASE_URL = os.environ.get(
     "ECONOMIZA_AL_BASE_URL",
-    "http://api.sefaz.al.gov.br/sfz-economiza-alagoas-api/api/public",
+    "https://api.sefaz.al.gov.br/sfz-economiza-alagoas-api/api/public",
 )
 
 # Códigos de combustível aceitos pela API.

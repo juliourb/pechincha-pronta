@@ -74,6 +74,8 @@ def main(argv: list[str] | None = None) -> int:
         paralelo=args.paralelo)
     if consultas and len(falhas) / consultas > LIMITE_FALHAS:
         print(f"ERRO: {len(falhas)} de {consultas} consultas falharam; coleta não publicada.", file=sys.stderr)
+        for falha in falhas[:5]:  # mostra o motivo, para o log do Actions dizer o que houve
+            print(f"  {falha[:300]}", file=sys.stderr)
         return 1
 
     indice = json.loads(args.indice_anterior.read_text(encoding="utf-8")) \
