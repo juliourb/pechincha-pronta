@@ -1,0 +1,21 @@
+name: diag-sefaz
+on:
+  push:
+    branches: [diag-conexao-sefaz]
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: DNS e conexão com a API (sem token)
+        run: |
+          set +e
+          getent hosts api.sefaz.al.gov.br; echo "dns=$?"
+          getent hosts economizaalagoas.sefaz.al.gov.br; echo "dns2=$?"
+          for u in http://api.sefaz.al.gov.br/sfz-economiza-alagoas-api/api/public/produto/pesquisa \
+                   https://api.sefaz.al.gov.br/sfz-economiza-alagoas-api/api/public/produto/pesquisa; do
+            curl -sS -m 25 -o /dev/null -w "$u -> %{http_code} em %{time_total}s\n" -X POST \
+              -H "Content-Type: application/json" -d '{}' "$u"; echo "curl=$?"
+          done
+          curl -sS -m 25 -o /dev/null -w "site -> %{http_code} em %{time_total}s\n" https://economizaalagoas.sefaz.al.gov.br/desenvolvedor.htm; echo "curl=$?"
+          curl -sS -m 15 https://ipinfo.io/country; echo
